@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #173d32;
+  --forest-700: #1f4c3f;
+  --forest-900: #0f2a22;
+  --ivory: #f8f5ef;
+  --ivory-200: #f1ece2;
+  --terracotta: #b85c38;
+  --terracotta-700: #9a4a2b;
+  --gold: #c6a46a;
+  --charcoal: #252823;
+  --sage: #e5ebdd;
+  --line: #e2dccf;
+  --muted: #6b6e66;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-700: var(--forest-700);
+  --color-forest-900: var(--forest-900);
+  --color-ivory: var(--ivory);
+  --color-ivory-200: var(--ivory-200);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-700: var(--terracotta-700);
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
+  --color-sage: var(--sage);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Fine block-print inspired divider */
+.motif-rule {
+  height: 10px;
+  background-image: radial-gradient(circle at 5px 5px, var(--gold) 1.6px, transparent 2px),
+    linear-gradient(var(--line), var(--line));
+  background-size: 18px 10px, 100% 1px;
+  background-repeat: repeat-x, no-repeat;
+  background-position: center, center;
+}
+
+.paper {
+  background-color: var(--ivory);
+  background-image: radial-gradient(rgba(23, 61, 50, 0.035) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--sage);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

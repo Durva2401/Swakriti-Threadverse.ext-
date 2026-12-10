@@ -1,0 +1,20 @@
+SWAKRITI APP - build 2026-12-10b (talent parser, Groq/OpenRouter)
+
+1. Unzip into a NEW folder, e.g. C:\Threadverse+1\swakriti-app-2026-12-10b
+2. Copy your .env.local from the previous folder into this folder.
+3. Create a free Groq key: https://console.groq.com/keys -> Create API Key.
+   Add this line to .env.local (server only, never NEXT_PUBLIC_):
+     GROQ_API_KEY=gsk_...
+   (OpenRouter instead? OPENROUTER_API_KEY=... from https://openrouter.ai/settings/keys)
+4. Supabase -> SQL Editor -> paste all of supabase/migrations/0005_talent.sql -> Run.
+   Safe to run more than once. Do NOT run setup.sql again.
+5. In this folder:  npm install   then   npm run dev
+6. Open http://localhost:3000/setup -> must say "Build 2026-12-10b (talent parser, Groq/OpenRouter)"
+   and the skills parser row should show groq, openai/gpt-oss-120b, Found.
+
+Try it:
+ - Freelancer: /freelancer/skills -> upload resume / DigiLocker PDF / certificates (scans and photos OK),
+   add links, "Read my documents", review tags, "Confirm my tags".
+ - Admin: /admin/talent -> tag directory, private document links, verify tags,
+   "Find the right person for a task".
+Never paste keys into chat; they only go in .env.local.
